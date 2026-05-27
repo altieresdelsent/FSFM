@@ -1,12 +1,12 @@
-using ..Point
-using ..PedestrianRegion
+import ..Point
+import ..PedestrianRegion
 using LibExpat
 
 function loadPedestriansRegions(pedestriansRegions)
     (m,n) = size(pedestriansRegions)
     regions = pedestriansRegions
     retorno = Array(PedestrianRegion,n)
-    for i = 1:n
+    for i = 1 : n
         retorno[i] = PedestrianRegion(Point(regions[1,i], regions[2,i]),regions[3,i], regions[4,i],regions[5,i]);
     end
     return retorno

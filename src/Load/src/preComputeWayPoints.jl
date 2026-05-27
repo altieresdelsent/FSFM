@@ -1,7 +1,7 @@
-using ..@minus
-using ..@dot
-using ..Point
-using ..WayPoint
+import ..@minus
+import ..@dot
+import ..Point
+import ..WayPoint
 
 function preComputeWayPoints(wayPoints, objectives, obstacles)
   wayPointsProcessed = Array(WayPoint,0)

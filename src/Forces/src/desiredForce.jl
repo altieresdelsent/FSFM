@@ -1,7 +1,7 @@
-using ..@length
-using ..@minus
-using ..@multiplyFloat
-using ..Point
+import ..@length
+import ..@minus
+import ..@multiplyFloat
+import ..Point
 
 function desiredForce!(pedestrian, desiredFuzzyVelocity, desiredFuzzyAngle)
 
@@ -15,9 +15,9 @@ function desiredForce!(pedestrian, desiredFuzzyVelocity, desiredFuzzyAngle)
     #print("sqrt(dot(velocity,velocity))=$(sqrt(dot(velocity,velocity))) \n")
     differenceVelocity = (@length(velocity) / vMax) - 1
     #print("differenceVelocity=$differenceVelocity \n")
-    angleDirection = atan2(vecDirection.y,vecDirection.x)
+    angleDirection = atan(vecDirection.y,vecDirection.x)
     #print("angleDirection=$angleDirection \n")
-    angleVelocity = (velocity.x != 0.0 || velocity.y != 0.0) ? atan2(velocity.y,velocity.x) : angleDirection
+    angleVelocity = (velocity.x != 0.0 || velocity.y != 0.0) ? atan(velocity.y,velocity.x) : angleDirection
     #print("angleVelocity=$angleVelocity \n")
     differenceAngle = angleVelocity - angleDirection
     if differenceAngle > pi
@@ -33,7 +33,7 @@ function desiredForce!(pedestrian, desiredFuzzyVelocity, desiredFuzzyAngle)
     #print("force=$force \n")
     #print("angleTurn=$angleTurn \n")
     angleFinal = angleTurn + angleVelocity
-    angleFinal = (angleFinal > pi)? angleFinal - 2pi:(angleFinal < -pi)? angleFinal + 2pi:angleFinal
+    angleFinal = (angleFinal > pi) ? angleFinal - 2pi : (angleFinal < -pi) ? angleFinal + 2pi : angleFinal
     #print("angleFinal=$angleFinal \n")
     nextIdeal = @multiplyFloat(Point(cos(angleFinal),sin(angleFinal)),((force*vMax)+vMax))
 

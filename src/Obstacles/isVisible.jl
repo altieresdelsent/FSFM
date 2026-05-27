@@ -1,5 +1,5 @@
-using LinearFunc.solve
-using LinearFunc.LinearFunc2D
+using LinearFunc: solve
+using LinearFunc: LinearFunc2D
 #isdefined(:solve) || include("solve.jl")
 function isVisible(eyes, obstacles, point)
 

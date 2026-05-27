@@ -4,7 +4,7 @@ isdefined(:getBelowObstacleAntiClockwise) || include("getBelowObstacleAntiClockw
 function getObstaclesAntiClockwise(region::Region, obstaclesCache::Vector{ObstacleCache})
     lengthObstacleCache = length(obstaclesCache)
     obstaclesAntiClockwise = ObstacleCache[]
-    for i in 1:lengthObstacleCache
+    for i in 1 : lengthObstacleCache
         obstacleCache = obstaclesCache[i]
         if hasObstacleCache(obstaclesAntiClockwise,obstacleCache)
             continue

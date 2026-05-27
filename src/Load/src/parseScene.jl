@@ -1,5 +1,5 @@
-using ..isVisible
-using LinearFunc.solveFast
+import ..isVisible
+using LinearFunc: solveFast
 
 function parseScene(data::Vector{UInt8})
 		fileReader = IOBuffer(length(data))
@@ -7,7 +7,7 @@ function parseScene(data::Vector{UInt8})
 		seekstart(fileReader)
 		function processPedestrianRegion(n)
 			retorno = zeros(5,n)
-			for i in 1:n
+			for i in 1 : n
 				retorno[1,i] = read(fileReader, Float64)
 				retorno[2,i] = read(fileReader, Float64)
 				retorno[3,i] = read(fileReader, Float64)
@@ -18,7 +18,7 @@ function parseScene(data::Vector{UInt8})
 		end
 		function processPedestrian(n)
 			retorno = zeros(6,n)
-			for i in 1:n
+			for i in 1 : n
 				id = read(fileReader, Float64)
 				retorno[1,i] = read(fileReader, Float64)
 				retorno[2,i] = read(fileReader, Float64)
@@ -31,7 +31,7 @@ function parseScene(data::Vector{UInt8})
 		end
 		function processObstacle(n)
 			retorno = zeros(4,n)
-			for i in 1:n
+			for i in 1 : n
 				retorno[1,i] = read(fileReader, Float64)
 				retorno[2,i] = read(fileReader, Float64)
 				retorno[3,i] = read(fileReader, Float64)
@@ -41,18 +41,18 @@ function parseScene(data::Vector{UInt8})
 		end
 		function processWayPoint(n)
 			retorno = zeros(5,n)
-			for i in 1:n
+			for i in 1 : n
 				retorno[1,i] = read(fileReader, Float64)
 				retorno[2,i] = read(fileReader, Float64)
 				retorno[3,i] = read(fileReader, Float64)
 				retorno[4,i] = 0.0
-				retorno[5,i] = realmax(typeof(0.0))
+				retorno[5,i] = floatmax(typeof(0.0))
 			end
 			return retorno
 		end
 		function processObjective(n)
 			retorno = zeros(3,n)
-			for i in 1:n
+			for i in 1 : n
 				retorno[1,i] = read(fileReader, Float64)
 				retorno[2,i] = read(fileReader, Float64)
 				retorno[3,i] = read(fileReader, Float64)
@@ -61,23 +61,23 @@ function parseScene(data::Vector{UInt8})
 		end
 
 		n = read(fileReader,Int32)
-		print("n:$n\n")
+		print("n : $n\n")
 		pedestriansRegionsMatLab = processPedestrianRegion(n)
 
 		n = read(fileReader,Int32)
-		print("n:$n\n")
+		print("n : $n\n")
 		pedestriansMatLab = processPedestrian(n)
 
 		n = read(fileReader,Int32)
-		print("n:$n\n")
+		print("n : $n\n")
         obstaclesMatLab = processObstacle(n)
 
         n = read(fileReader,Int32)
-        print("n:$n\n")
+        print("n : $n\n")
         wayPointsMatLab = processWayPoint(n)
 
         n = read(fileReader,Int32)
-        print("n:$n\n")
+        print("n : $n\n")
         objectivesMatLab = processObjective(n)
 
         close(fileReader)

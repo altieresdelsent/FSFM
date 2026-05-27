@@ -1,12 +1,12 @@
-using ..Point
-using ..Obstacle
+import ..Point
+import ..Obstacle
 using LibExpat
 
 function loadObstacles(obstaclesMatLab)
     (m,n) = size(obstaclesMatLab)
     obstacles = obstaclesMatLab
     retorno = Array(Obstacle,n)
-    for i = 1:n
+    for i = 1 : n
         retorno[i] = Obstacle(Point(obstacles[1,i],obstacles[2,i]),Point(obstacles[3,i],obstacles[4,i]));
     end
     return retorno #adjustObstaclesCrossingOneAnother(retorno)

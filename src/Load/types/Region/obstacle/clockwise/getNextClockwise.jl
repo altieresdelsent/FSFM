@@ -1,17 +1,13 @@
-#using Debug
-
-#function getNextClockwise()
-#end
 function getNextClockwise(region::Region,obstaclesCache::Vector{ObstacleCache},angle::Float64, index::Int64,finalDistance = -1.0)
     newAngle = treatAngle(nextfloat(angle,1024))
     if finalDistance == -1.0
-        finalDistance = realmax(Float64)
+        finalDistance = floatmax(Float64)
     end
     clockwiseNext = LinearFunc(region.center[1],region.center[2],newAngle,true)
     lengthObstaclesCache = length(obstaclesCache)
     nextsObstacles = ObstacleCache[]
     if index <= lengthObstaclesCache
-        for i in index:lengthObstaclesCache
+        for i in index : lengthObstaclesCache
             if obstaclesCache[i].distance > finalDistance
                 break
             end

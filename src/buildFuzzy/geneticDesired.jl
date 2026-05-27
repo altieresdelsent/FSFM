@@ -7,14 +7,14 @@
 @everywhere const mutationCount = 2000
 
 @everywhere const procsCount = 1
-@everywhere immutable cromossome
+@everywhere struct cromossome
     mean::Float64
     twoSdSquared::Float64
     cromossome(mean,sd) = new(mean,sd*sd*2)
     cromossome(mean,sd,meanMutation,sdMutation) = new(mean+meanMutation,abs(sd+sdMutation))
 end
 
-@everywhere immutable DNA
+@everywhere struct DNA
     differenceVelocityFast::cromossome
     differenceVelocityFine::cromossome
     differenceVelocitySlow::cromossome
@@ -332,19 +332,19 @@ end
 
 @everywhere function generateTestSubject()
     vMax = randn()*0.2+1.2
-    subject = Array(Float64,2,3,testsCount)
-    subject[:,1:2,:] = rand(2,2,testsCount)
-    subject[:,3,:] = rand(2,1,testsCount)*vMax*2-vMax
+    subject = Array{Float64}(undef, 2,3,testsCount)
+    subject[ : ,1 : 2, : ] = rand(2,2,testsCount)
+    subject[ : ,3, : ] = rand(2,1,testsCount)*vMax*2-vMax
     (subject,vMax)
 end
 @everywhere function calculateRightAnswer(subject,vMax)
 end
 @everywhere function calculateRightAnswer(subject,vMax)
-    rightAnswer = Array(Float64,2,testsCount)
-    for i in 1:testsCount
-        way = subject[:,1,i]
-        ped = subject[:,2,i]
-        vel = subject[:,3,i]
+    rightAnswer = Array{Float64}(undef, 2,testsCount)
+    for i in 1 : testsCount
+        way = subject[ : ,1,i]
+        ped = subject[ : ,2,i]
+        vel = subject[ : ,3,i]
         x = desiredOriginal(way,ped,vel,vMax)
         rightAnswer[1,i] = x[1]
         rightAnswer[2,i] = x[2]
@@ -353,11 +353,11 @@ end
 end
 
 @everywhere function calculateAnglesAndVelocity(subject,vMax)
-    inputs = Array(Float64,2,testsCount)
-    for i in 1:testsCount
-        way = subject[:,1,i]
-        ped = subject[:,2,i]
-        vel = subject[:,3,i]
+    inputs = Array{Float64}(undef, 2,testsCount)
+    for i in 1 : testsCount
+        way = subject[ : ,1,i]
+        ped = subject[ : ,2,i]
+        vel = subject[ : ,3,i]
 
         vecDirection = way - ped
 
@@ -380,9 +380,9 @@ end
 @everywhere function evaluateIndividual(inputs, outputs,microbe)
     meanSquare = 0.0000000001
     #print(outputs)
-    scores = Array(Float64,testsCount)
+    scores = Array{Float64}(undef, testsCount)
     maxScore = realmin(0.0)
-    for i in 1:testsCount
+    for i in 1 : testsCount
         answer = evaluateMicrobe(inputs[1,i],inputs[2,i],microbe)
         difference1 = answer-outputs[1,i]
         #difference2 = answer[2]-outputs[2,i]
@@ -417,16 +417,16 @@ end
     cromossome(randn()-1.0,sdFunc()),
     cromossome(randn()+pi*0.25,rand()*pi),
     cromossome(randn()+pi,rand()*pi),
-    cromossome(randn()+0.0, rand()*pi)) for x in 1:lengthPopulation];
+    cromossome(randn()+0.0, rand()*pi)) for x in 1 : lengthPopulation];
 
 end
 
 @everywhere function generateInitialPopulationAssync()
-    remotesRef = [@spawnat(processes[i],generateInitialPopulation(population)) for i in 1:procsCount]
-    gen = Array(DNA,population*procsCount)
+    remotesRef = [@spawnat(processes[i],generateInitialPopulation(population)) for i in 1 : procsCount]
+    gen = Array{DNA}(undef, population*procsCount)
 
-    for i in 0:(procsCount-1)
-        gen[i*population+1:(i+1)*population] = fetch(remotesRef[i+1])
+    for i in 0 : (procsCount-1)
+        gen[i*population+1 : (i+1)*population] = fetch(remotesRef[i+1])
     end
     return gen
 end
@@ -441,7 +441,7 @@ end
 
     lastScore = 0.0
     i = int64(floor(population / 2))
-    i = i == 0? 1:i
+    i = i == 0? 1 : i
     half = i
     hasNotFound = true
     while hasNotFound
@@ -450,7 +450,7 @@ end
             return i
         else
             #@bp
-            half = half > 1? int64(floor(half / 2)):1
+            half = half > 1? int64(floor(half / 2)) : 1
             if TheChosenOne < searchRanks[i][1]
                 i = i - half
             else
@@ -488,14 +488,14 @@ end
 end
 
 @everywhere function generateSons(searchRanks,sumScore,count,generation)
-    return [generateSon(searchRanks,sumScore,generation) for x in 1:count]
+    return [generateSon(searchRanks,sumScore,generation) for x in 1 : count]
 end
 
 @everywhere function generateSonsAssync(searchRanks,sumScore,count,generation)
-    remotesRef = [@spawnat(processes[i],generateSons(searchRanks,sumScore,newBornsCount,generation)) for i in 1:procsCount]
-    newGeneration = Array(DNA,population*procsCount)
-    for i in 0:(procsCount-1)
-        newGeneration[i*population+1:(i+1)*population] = fetch(remotesRef[i+1])
+    remotesRef = [@spawnat(processes[i],generateSons(searchRanks,sumScore,newBornsCount,generation)) for i in 1 : procsCount]
+    newGeneration = Array{DNA}(undef, population*procsCount)
+    for i in 0 : (procsCount-1)
+        newGeneration[i*population+1 : (i+1)*population] = fetch(remotesRef[i+1])
     end
 end
 
@@ -504,17 +504,17 @@ end
 end
 
 @everywhere function evaluateBlockAssync(inputs,outputs,generation)
-    remotesRef = [@spawnat(processes[i+1],evaluateBlock(inputs,outputs,generation[i*population+1:(i+1)*population])) for i in 0:(procsCount-1)]
-    score = Array(Float64,population*procsCount)
-    for i in 0:(procsCount-1)
-        score[i*population+1:(i+1)*population] = fetch(remotesRef[i+1])
+    remotesRef = [@spawnat(processes[i+1],evaluateBlock(inputs,outputs,generation[i*population+1 : (i+1)*population])) for i in 0 : (procsCount-1)]
+    score = Array{Float64}(undef, population*procsCount)
+    for i in 0 : (procsCount-1)
+        score[i*population+1 : (i+1)*population] = fetch(remotesRef[i+1])
     end
     return score
 end
 
 @everywhere function runGeneration(generation)
-    outputs = Array(Float64,2,testsCount)
-    inputs =  Array(Float64,2,testsCount)
+    outputs = Array{Float64}(undef, 2,testsCount)
+    inputs =  Array{Float64}(undef, 2,testsCount)
     while true
         (subject,vMax) = generateTestSubject()
 
@@ -526,21 +526,21 @@ end
         info("needed recalculate subject input and outputs.")
     end
 
-    for i in 1:mutationCount
-        mutation = rand(1:population)
+    for i in 1 : mutationCount
+        mutation = rand(1 : population)
         generation[mutation] = mutate(generation[mutation])
     end
     score = evaluateBlock(inputs,outputs,generation)
     #score = evaluateBlockAssync(inputs,outputs,generation)
 
 
-    score = map((x) -> (isinf(x) || isnan(x)) ? 1e10:x,score)
+    score = map((x) -> (isinf(x) || isnan(x)) ? 1e10 : x,score)
     invertedScore =  1.0 ./ score
     sumScore = sum(invertedScore)
-    searchRanks = Array((Float64,Float64),population*procsCount)
+    searchRanks = Vector{Tuple{Float64,Float64}}(undef, population*procsCount)
 
     sumation = 0.0
-    for i in 1:(population*procsCount)
+    for i in 1 : (population*procsCount)
         nextSumation = sumation + invertedScore[i]
         searchRanks[i] = (sumation,nextSumation)
         sumation = nextSumation
@@ -555,20 +555,20 @@ end
     #survivorsCount = ((population-newBornsCount)*procsCount)
     #if survivorsCount > 0
     #    permArray = sortperm(score, alg=QuickSort)
-    #    survivors = generation[permArray[1:survivorsCount]]
+    #    survivors = generation[permArray[1 : survivorsCount]]
     #    generation = [newGeneration, survivors]
     #else
     #    generation = newGeneration
     #end
 
 
-    #newBorns = pmap(generateSon,1:newBornsCount)
-    #survivors = pmap((x) -> generation[getIndexRamdomByScore()],1:(population - newBornsCount))
-    #for i in 1:newBornsCount
+    #newBorns = pmap(generateSon,1 : newBornsCount)
+    #survivors = pmap((x) -> generation[getIndexRamdomByScore()],1 : (population - newBornsCount))
+    #for i in 1 : newBornsCount
 
     #end
-    #survivors = Array(DNA,population - newBornsCount)
-    #for i in 1:(population - newBornsCount)
+    #survivors = Array{DNA}(undef, population - newBornsCount)
+    #for i in 1 : (population - newBornsCount)
     #    survivors[i] =
     #end
 
@@ -576,7 +576,7 @@ end
 end
 @everywhere function runGenerations(count,generation)
 
-    for i in 1:count
+    for i in 1 : count
         (generation,mini) = runGeneration(generation)
         print("best score = $mini \n")
     end

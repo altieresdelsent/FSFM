@@ -52,7 +52,7 @@ desiredFuzzyDesiredVelocity
     print("force=$force \n")
     print("angleTurn=$angleTurn \n")
     angleFinal = angleTurn + angleVelocity
-    angleFinal = (angleFinal > pi)? angleFinal - 2pi:(angleFinal < -pi)? angleFinal + 2pi:angleFinal
+    angleFinal = (angleFinal > pi) ? angleFinal - 2pi : (angleFinal < -pi) ? angleFinal + 2pi : angleFinal
     print("angleFinal=$angleFinal \n")
     nextIdeal = [sin(angleFinal),cos(angleFinal)]*((force*vMax)+vMax)
     print("nextIdeal=$nextIdeal \n")

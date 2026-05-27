@@ -25,8 +25,8 @@ function desiredFuzzy(pedestrian)
     if lengthVec > 0.0 
         force = ((diffee / lengthVec)*vMax) - velocity
         lengthVelocity = sqrt(dot(force,force))
-        angleDirection = atan2(diffe[1],diffe[2])
-        angleActual = atan2(velocity[1],velocity[2])
+        angleDirection = atan(diffe[1],diffe[2])
+        angleActual = atan(velocity[1],velocity[2])
         
         thetaAngle = angle - angle2
         if thetaAngle > pi

@@ -1,0 +1,18 @@
+name = "FSFM"
+uuid = "f5f6e8a0-1c2d-4e5f-6789-abcdef012345"
+version = "0.1.0"
+
+[deps]
+CodecZlib = "944b1d66-785c-5afd-91f1-9de20f533193"
+Gadfly = "c91e804a-d5a3-530f-b6f0-dfbca275c004"
+JuliaFuzzy = "39b59156-c5d9-4edc-b82f-6762453f4ecb"
+LibExpat = "522f3ed2-3f36-55e3-b6df-e94fee9b0c07"
+LinearFunc = "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+
+[compat]
+CodecZlib = "0.7.8"
+Gadfly = "1.4.1"
+JuliaFuzzy = "0.1.0"
+LibExpat = "0.6.1"
+LinearFunc = "0.1.1"
+julia = "1"

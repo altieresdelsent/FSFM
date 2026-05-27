@@ -1,6 +1,6 @@
-using JuliaFuzzy.Engine
-using LinearFunc.solveFast
-using LinearFunc.LinearFunc2D
+using JuliaFuzzy: Engine
+using LinearFunc: solveFast
+using LinearFunc: LinearFunc2D
 
 #push!(Distance.terms,Gaussian{float}(:VERYNEAR,0, 0.1));
 #push!(Distance.terms,Gaussian{float}(:NEAR, 0.6, 0.2));

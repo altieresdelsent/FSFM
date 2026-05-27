@@ -1,4 +1,4 @@
-type Pedestrian#{t <: baseRegion}
+mutable struct Pedestrian#{t <: baseRegion}
     id::Int64
     maxVelocity::Float64
     position::Point

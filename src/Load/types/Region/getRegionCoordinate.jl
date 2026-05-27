@@ -24,10 +24,10 @@ function getRegionCoordinate(scene::Scene)
 
     lengthX = rangeX / regionsX
     lengthY = rangeY / regionsY
-    regions = Array(Region,regionsX,regionsY)
+    regions = Matrix{Region}(undef, regionsX, regionsY)
     #print(size(regions))
-    for x in 1:regionsX
-        for y in 1:regionsY
+    for x in 1 : regionsX
+        for y in 1 : regionsY
             xStart = xMin + ((x-1)*lengthX)
             xEnd=  xMin + (x*lengthX)
 
@@ -44,9 +44,9 @@ function getRegionCoordinate(scene::Scene)
             #@bp x == 7 && y == 7
             #loadObstaclesInRegion(region,scene)
             lengthPedestrians = length(region.pedestrians)
-            region.pedestriansPosition = Array(Float64,2,length(region.pedestrians))
-            for i in 1:length(region.pedestrians)
-                region.pedestriansPosition[:,i] = region.pedestrians[i].position
+            region.pedestriansPosition = Matrix{Float64}(undef, 2, length(region.pedestrians))
+            for i in 1 : length(region.pedestrians)
+                region.pedestriansPosition[ : ,i] = region.pedestrians[i].position
             end
             region.distancesPedestrians = zeros(lengthPedestrians,lengthPedestrians)
             pairwise!(region.distancesPedestrians,distType,region.pedestriansPosition)

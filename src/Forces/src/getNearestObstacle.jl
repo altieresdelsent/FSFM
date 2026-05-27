@@ -1,6 +1,6 @@
-using ..@minus
-using ..@dot
-using ..Point
+import ..@minus
+import ..@dot
+import ..Point
 
 function getNearestObstacle( pedestrianPosition, obstacles )
     minObstacle = obstacles[1]
@@ -13,10 +13,10 @@ function getNearestObstacle( pedestrianPosition, obstacles )
 
         diffee = @minus(pedestrianPosition,point)
         distance = @dot(diffee,diffee)
-        #print("distance:$distance, point:$point, obstacle:$(obstacle.start)$(obstacle.ender)\n")
+        #print("distance : $distance, point : $point, obstacle : $(obstacle.start)$(obstacle.ender)\n")
         if distance < minDistance
             minDistance = distance
-            #print("minDistance:$minDistance\n")
+            #print("minDistance : $minDistance\n")
             minPoint = point
             minObstacle = obstacle
         end

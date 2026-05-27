@@ -1,4 +1,4 @@
-immutable PedestrianRegion
+struct PedestrianRegion
 	position::Point
 	width::Float64
 	height::Float64

@@ -1,31 +1,31 @@
-using JuliaFuzzy.EngineSkeleton
-using JuliaFuzzy.EngineSkeleton
-using JuliaFuzzy.Norms.TNorm
-using JuliaFuzzy.Norms.Norm
-using JuliaFuzzy.Norms.SNorm
-using JuliaFuzzy.Norms.TNorms.Minimum
-using JuliaFuzzy.Norms.SNorms.Maximum
-using JuliaFuzzy.Norms.TNorms.AlgebraicProduct
-using JuliaFuzzy.Norms.TNorms.DrasticProduct
-using JuliaFuzzy.Norms.SNorms.AlgebraicSum
-using JuliaFuzzy.Defuzzifiers.Centroid
-using JuliaFuzzy.Defuzzifiers.FastCentroid
-using JuliaFuzzy.Rules.Rule
-using JuliaFuzzy.Rules.RuleBlock
-using JuliaFuzzy.Variables.InputVariable
-using JuliaFuzzy.Variables.OutputVariable
+using JuliaFuzzy: EngineSkeleton
+using JuliaFuzzy: EngineSkeleton
+using JuliaFuzzy: Norms.TNorm
+using JuliaFuzzy: Norms.Norm
+using JuliaFuzzy: Norms.SNorm
+using JuliaFuzzy: Norms.TNorms.Minimum
+using JuliaFuzzy: Norms.SNorms.Maximum
+using JuliaFuzzy: Norms.TNorms.AlgebraicProduct
+using JuliaFuzzy: Norms.TNorms.DrasticProduct
+using JuliaFuzzy: Norms.SNorms.AlgebraicSum
+using JuliaFuzzy: Defuzzifiers.Centroid
+using JuliaFuzzy: Defuzzifiers.FastCentroid
+using JuliaFuzzy: Rules.Rule
+using JuliaFuzzy: Rules.RuleBlock
+using JuliaFuzzy: Variables.InputVariable
+using JuliaFuzzy: Variables.OutputVariable
 
-using JuliaFuzzy.Terms
-using JuliaFuzzy.Terms.Constant
-using JuliaFuzzy.Terms.Triangle
-using JuliaFuzzy.Terms.Gaussian
-using JuliaFuzzy.Terms.Sigmoid
-using JuliaFuzzy.Terms.Term
+using JuliaFuzzy: Terms
+using JuliaFuzzy: Terms.Constant
+using JuliaFuzzy: Terms.Triangle
+using JuliaFuzzy: Terms.Gaussian
+using JuliaFuzzy: Terms.Sigmoid
+using JuliaFuzzy: Terms.Term
 
-using JuliaFuzzy.parseRule
-using JuliaFuzzy.configure
-using JuliaFuzzy.buildFunction
-using JuliaFuzzy.firstConfiguration
+using JuliaFuzzy: parseRule
+using JuliaFuzzy: configure
+using JuliaFuzzy: buildFunction
+using JuliaFuzzy: firstConfiguration
 
 function buildFuzzySocialDirection()
     #include("JuliaFuzzy\JuliaFuzzy.jl")

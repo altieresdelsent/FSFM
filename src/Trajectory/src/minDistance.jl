@@ -1,8 +1,8 @@
-using ..WayPoint
+import ..WayPoint
 function minDistance(ways::Vector{WayPoint}, waysPossibles::Vector{Bool})
-    min = realmax(Float64)
+    min = floatmax(Float64)
     lengthWays = length(ways)
-    for i in 1:lengthWays
+    for i in 1 : lengthWays
         way = ways[i]
         if waysPossibles[i] && way.distance < min
             min = way.distance
@@ -10,7 +10,7 @@ function minDistance(ways::Vector{WayPoint}, waysPossibles::Vector{Bool})
     end
     counter =  0
 
-    for i in 1:lengthWays
+    for i in 1 : lengthWays
         if waysPossibles[i] && ways[i].distance != min
             waysPossibles[i] = false
         elseif waysPossibles[i]

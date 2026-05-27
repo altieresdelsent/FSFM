@@ -1,4 +1,4 @@
-immutable Forces
+struct Forces
     acceleration::Point
     socialForce::Point
     socialGranularForce::Point

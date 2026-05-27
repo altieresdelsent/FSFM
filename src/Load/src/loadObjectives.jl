@@ -1,12 +1,12 @@
-using ..Point
-using ..Objective
+import ..Point
+import ..Objective
 using LibExpat
 #using Debug
 function loadObjectives(objectivesMatLab)
     (m,n) = size(objectivesMatLab)
     objectives = objectivesMatLab
     retorno = Array(Objective,n)
-    for i = 1:n
+    for i = 1 : n
         retorno[i] = Objective(Point(objectives[1,i], objectives[2,i]),objectives[3,i]);
     end
     return retorno

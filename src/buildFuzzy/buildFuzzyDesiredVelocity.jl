@@ -1,31 +1,31 @@
-using JuliaFuzzy.EngineSkeleton
-using JuliaFuzzy.Norms.TNorm
-using JuliaFuzzy.Norms.Norm
-using JuliaFuzzy.Norms.SNorm
-using JuliaFuzzy.Norms.TNorms.Minimum
-using JuliaFuzzy.Norms.SNorms.Maximum
-using JuliaFuzzy.Norms.TNorms.AlgebraicProduct
-using JuliaFuzzy.Norms.SNorms.AlgebraicSum
-using JuliaFuzzy.Defuzzifiers.FastCentroid
-using JuliaFuzzy.Rules.Rule
-using JuliaFuzzy.Rules.RuleBlock
-using JuliaFuzzy.Variables.InputVariable
-using JuliaFuzzy.Variables.OutputVariable
-using JuliaFuzzy.Terms
-using JuliaFuzzy.Terms.Constant
-using JuliaFuzzy.Terms.Triangle
-using JuliaFuzzy.Terms.Gaussian
-using JuliaFuzzy.Terms.Term
+using JuliaFuzzy: EngineSkeleton
+using JuliaFuzzy: Norms.TNorm
+using JuliaFuzzy: Norms.Norm
+using JuliaFuzzy: Norms.SNorm
+using JuliaFuzzy: Norms.TNorms.Minimum
+using JuliaFuzzy: Norms.SNorms.Maximum
+using JuliaFuzzy: Norms.TNorms.AlgebraicProduct
+using JuliaFuzzy: Norms.SNorms.AlgebraicSum
+using JuliaFuzzy: Defuzzifiers.FastCentroid
+using JuliaFuzzy: Rules.Rule
+using JuliaFuzzy: Rules.RuleBlock
+using JuliaFuzzy: Variables.InputVariable
+using JuliaFuzzy: Variables.OutputVariable
+using JuliaFuzzy: Terms
+using JuliaFuzzy: Terms.Constant
+using JuliaFuzzy: Terms.Triangle
+using JuliaFuzzy: Terms.Gaussian
+using JuliaFuzzy: Terms.Term
 
-using JuliaFuzzy.parseRule
-using JuliaFuzzy.configure
-using JuliaFuzzy.buildFunction
+using JuliaFuzzy: parseRule
+using JuliaFuzzy: configure
+using JuliaFuzzy: buildFunction
 
 function buildFuzzyDesiredVelocity()
     #include("JuliaFuzzy\JuliaFuzzy.jl")
 
     desiredFuzzyFunctionVelocity = EngineSkeleton{Float64}()
-    desiredFuzzyFunctionVelocity.name = "desiredFuzzyVelocity"
+    desiredFuzzyFunctionVelocity.name = :desiredFuzzyVelocity
     desiredFuzzyFunctionVelocity.inputVariables = InputVariable{Float64}[]
     desiredFuzzyFunctionVelocity.outputVariables = OutputVariable{Float64}[]
     desiredFuzzyFunctionVelocity.ruleBlocks = RuleBlock[]

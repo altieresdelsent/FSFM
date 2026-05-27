@@ -1,4 +1,4 @@
-type ObstacleCache
+mutable struct ObstacleCache
     obstacle::Obstacle
     point::Vector{Float64}
     pointFunc::LinearFunc

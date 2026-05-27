@@ -1,7 +1,7 @@
-using JuliaFuzzy.Engine
-using ..@isPointNan
-using ..@multiplyFloat
-using ..Point
+using JuliaFuzzy: Engine
+import ..@isPointNan
+import ..@multiplyFloat
+import ..Point
 
 function obstacleForce!( pedestrian,pointObstacle)
 #@bp typeof(pedestrianPosition) != typeof(pointObstacle)
@@ -18,6 +18,10 @@ function obstacleForce!( pedestrian,pointObstacle)
     minDistance = @length(minDiff)
     if isnan(minDistance)
         error("minDistance Nan")
+    end
+    if minDistance <= 1e-10
+        pedestrian.obstacleForce = Point(0.0, 0.0)
+        return
     end
     agentRadius = 0.2
     obstacleForceSigma = 0.1

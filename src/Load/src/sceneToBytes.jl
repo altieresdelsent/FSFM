@@ -1,5 +1,5 @@
-using ..Scene
-using ..Crowd
+import ..Scene
+import ..Crowd
 function sceneToBytes(scenario::Scene,crowd::Crowd)
 	buffer = IOBuffer()
     function pointToVec(point)

@@ -1,4 +1,4 @@
-type Crowd
+mutable struct Crowd
     pedestrians::Vector{Pedestrian}
     function Crowd()
         new()

@@ -5,7 +5,7 @@ function getObstaclesClockwise(region::Region, obstaclesCache::Vector{ObstacleCa
     lengthObstacle = length(obstaclesCache)
     regionRadians = Array(RegionRadian,0)
     #@bp
-    for i in 1:lengthObstacle
+    for i in 1 : lengthObstacle
         obstacleCache = obstaclesCache[i]
         if hasObstacleCache(obstaclesClockwise,obstacleCache)
             continue

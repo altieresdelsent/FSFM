@@ -1,5 +1,5 @@
-using JuliaFuzzy.Engine
-immutable Scene
+using JuliaFuzzy: Engine
+struct Scene
     pedestriansRegions::Vector{PedestrianRegion}
     obstacles::Vector{Obstacle}
     wayPoints::Vector{WayPoint}
@@ -12,15 +12,7 @@ immutable Scene
     engineDesiredAngle::Function
     engineDesiredVelocity::Function
 
-    tic();
-    for x in 1:60000
-        a = tuple(vec(rand(1,3000)));
-    end
-    toc();
     #regions::Matrix{Region}
-    function Scene()
-        new()
-    end
     function Scene(pedestriansRegions::Vector{PedestrianRegion},obstacles::Vector{Obstacle},wayPoints::Vector{WayPoint},objectives::Vector{Objective})
 
 

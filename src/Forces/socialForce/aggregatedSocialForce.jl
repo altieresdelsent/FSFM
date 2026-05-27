@@ -1,6 +1,6 @@
-using JuliaFuzzy.Engine
-isdefined(:socialForce) || include("socialForce.jl")
-isdefined(:isPedestrianNear) || include("isPedestrianNear.jl")
+using JuliaFuzzy: Engine
+isdefined(@__MODULE__, :socialForce) || include("socialForce.jl")
+isdefined(@__MODULE__, :isPedestrianNear) || include("isPedestrianNear.jl")
 
 #isdefined(:granularForce) || include("granularForce.jl")
 ####{P <: Pedestrian, En <: Engine}

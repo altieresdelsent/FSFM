@@ -1,9 +1,9 @@
 #return if there is only one in minDeepness
-using ..WayPoint
+import ..WayPoint
 function minDeepness(ways::Vector{WayPoint}, waysPossibles::Vector{Bool})
-    min = realmax(Float64)
+    min = floatmax(Float64)
     lengthWays = length(ways)
-    for i in 1:lengthWays
+    for i in 1 : lengthWays
         way = ways[i]
         if waysPossibles[i] && way.deepness < min
             min = way.deepness
@@ -12,7 +12,7 @@ function minDeepness(ways::Vector{WayPoint}, waysPossibles::Vector{Bool})
 
     counter =  0
 
-    for i in 1:lengthWays
+    for i in 1 : lengthWays
         if  waysPossibles[i] && ways[i].deepness != min
             waysPossibles[i] = false
         elseif waysPossibles[i]

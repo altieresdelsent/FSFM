@@ -1,5 +1,5 @@
-isdefined(:getInteractionVector) || include("getInteractionVector.jl")
-isdefined(:socialFuzzy) || include("socialFuzzy.jl")
+isdefined(@__MODULE__, :getInteractionVector) || include("getInteractionVector.jl")
+isdefined(@__MODULE__, :socialFuzzy) || include("socialFuzzy.jl")
 const gamma = 0.35
 const n = 2.0
 const n_prime = 3.0

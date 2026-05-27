@@ -29,7 +29,7 @@ function getPedestriansNear(currentPedestrian,pedestriansVisible)
 end
 function getPedestriansNear(scene::Scene,xRegion::Int64,yRegion::Int64,lengthX::Int64,lengthY::Int64)
     #affectLengthSquared = affectLength^2;
-    pedestriansNearTemp = Array(Pedestrian,0);
+    pedestriansNearTemp = Vector{Pedestrian}();
     #(lengthX,lengthY) = size(scene.regions)
     for getRegion in regionsAround
         (x,y) = getRegion(xRegion,yRegion)

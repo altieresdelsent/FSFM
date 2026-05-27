@@ -1,9 +1,9 @@
 using JuliaFuzzy
-#using JuliaFuzzy.process
-#using JuliaFuzzy.Variables.defuzzify
+#using JuliaFuzzy: process
+#using JuliaFuzzy: Variables.defuzzify
 
-using LinearFunc.LinearFunc2D
-using LinearFunc.solveFast
+using LinearFunc: LinearFunc2D
+using LinearFunc: solveFast
 
 const slopeDistanceFar = 1.0
 const inflectionDistanceFar = 2.5

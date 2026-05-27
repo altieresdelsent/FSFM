@@ -1,5 +1,5 @@
-using LinearFunc.LinearFunc2D
-immutable Obstacle
+using LinearFunc: LinearFunc2D
+struct Obstacle
     start::Point
     ender::Point
     funcCache::LinearFunc2D
