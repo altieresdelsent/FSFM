@@ -1,6 +1,6 @@
 module FSFM
-    export WayPoint, Objective, Obstacle, Pedestrian, PedestrianRegion, Scene, Point, Crowd,@minus
-    abstract baseRegion
+    export WayPoint, Objective, Obstacle, Pedestrian, PedestrianRegion, Scene, Point, Crowd, doEvacuation, @minus
+    abstract type baseRegion end
 
     include("compressLog.jl")
     include("Point.jl")
@@ -32,7 +32,14 @@ module FSFM
     include("movePedestrian.jl")
     include("saveLog.jl")
 
-    include("plotScene.jl")
+    try
+        include("plotScene.jl")
+    catch e
+        @warn "plotScene.jl could not be loaded (optional plotting - Gadfly unavailable): $(sprint(showerror, e))"
+        function plotScene(scene, point)
+            @warn "plotScene requires Gadly which is unavailable on this system"
+        end
+    end
 
     x = Point(0.0,1.0)
     y = Point(0.0,1.0)

@@ -1,6 +1,6 @@
-using ..@minus
-using ..Point
-using ..Point
+import ..@minus
+import ..Point
+import ..Point
 
 const affectedLength = 4.0
 function isPedestrianNear(currentPosition, anotherPosition)

@@ -1,5 +1,5 @@
 
-isdefined(:isVisible) || include("isVisible.jl")
+isdefined(@__MODULE__, :isVisible) || include("isVisible.jl")
 function getPedestriansVisible(currentPedestrian,obstacles,pedestrians)
     pedestriansTemp = Pedestrian[];
     for pedestrian in pedestrians

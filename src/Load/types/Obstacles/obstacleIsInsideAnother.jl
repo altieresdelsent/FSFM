@@ -1,5 +1,5 @@
 
-using JuliaFuzzy.LinearAlgebra	
+using JuliaFuzzy: LinearAlgebra	
 #using Debug
 function obstacleIsInsideAnother(obstacleTest::Obstacle, obstacleCrossed::Obstacle, obstacles::Vector{Obstacle}, indexObstacleTest::Int64)
 	if obstacleIsInsideAnother(obstacleTest.funcCache,obstacleCrossed.funcCache)

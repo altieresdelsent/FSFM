@@ -1,4 +1,4 @@
-immutable WayPoint
+struct WayPoint
     position::Point
     radius::Float64
     deepness::Float64

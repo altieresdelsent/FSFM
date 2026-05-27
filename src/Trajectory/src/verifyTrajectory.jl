@@ -1,5 +1,5 @@
 function verifyTrajectory!(pedestrian,crowd,scene,waysPossibles,counter)
-    waysPossibles[:] = true
+    waysPossibles[:] .= true
     #position = currentPedestrian.position
     wayPoints = scene.wayPoints
     obstacles = scene.obstacles

@@ -1,6 +1,6 @@
-using ..Point
-using ..Pedestrian
-using ..WayPoint
+import ..Point
+import ..Pedestrian
+import ..WayPoint
 
 using LibExpat
 #using Debug
@@ -8,7 +8,7 @@ function loadPedestrians(pedestriansMatLab)
     (m,n) = size(pedestriansMatLab)
     peds = pedestriansMatLab
     retorno = Array(Pedestrian,n)
-    for i = 1:n
+    for i = 1 : n
         retorno[i] = Pedestrian(i,peds[5,i],Point(peds[1,i], peds[2,i]),Point(peds[3,i], peds[4,i]), true)
     end
     return retorno
@@ -35,7 +35,7 @@ function loadPedestrians(pedestriansXML::Array{ETree,1})
     	minX = x - (dx/2)
     	minY = y - (dy/2)
 
-	    for i = 1:n
+	    for i = 1 : n
             counter = counter + 1
             xPed  = minX + rand()*dx
             yPed = minY + rand()*dy

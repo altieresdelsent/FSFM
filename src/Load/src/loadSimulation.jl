@@ -1,8 +1,8 @@
 
-using Zlib
+using CodecZlib
 
 function loadSimulation(file::AbstractString, parseData = false, appendDefaultDirectory = true)
-	file = appendDefaultDirectory ? "$baseFolderSimulation/$file.sml":"$file.sml"
+	file = appendDefaultDirectory ? "$baseFolderSimulation/$file.sml" : "$file.sml"
 	fileReader = open(file,"r")
 	hash = readbytes(fileReader, 64)
 	nScene = read(fileReader,Int32)

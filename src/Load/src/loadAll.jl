@@ -1,6 +1,6 @@
 
 #using Debug
-using ..isVisible
+import ..isVisible
 #using ..
 using LibExpat
 
@@ -9,9 +9,9 @@ function loadAll(file::AbstractString)
 		fileReader = open("$baseFolderScenario/$file.scn","r")
 
 		function processPedestrianRegion(n)
-			cache = Array(Float64,5)
+			cache = Vector{Float64}(undef, 4)
 			retorno = zeros(5,n)
-			for i in 1:n
+			for i in 1 : n
 				read!(fileReader,cache)
 				retorno[1,i] = cache[1]
 				retorno[2,i] = cache[2]
@@ -25,7 +25,7 @@ function loadAll(file::AbstractString)
 		function processPedestrian(n)
 			cache = Array(Float64,6)
 			retorno = zeros(6,n)
-			for i in 1:n
+			for i in 1 : n
 				read!(fileReader,cache)
 				retorno[1,i] = cache[2]
 				retorno[2,i] = cache[3]
@@ -39,7 +39,7 @@ function loadAll(file::AbstractString)
 		function processObstacle(n)
 			cache = Array(Float64,4)
 			retorno = zeros(4,n)
-			for i in 1:n
+			for i in 1 : n
 				read!(fileReader,cache)
 				retorno[1,i] = cache[1]
 				retorno[2,i] = cache[2]
@@ -49,22 +49,22 @@ function loadAll(file::AbstractString)
 			return retorno
 		end
 		function processWaypoint(n)
-			cache = Array(Float64,3)
+			cache = Vector{Float64}(undef, 3)
 			retorno = zeros(5,n)
-			for i in 1:n
+			for i in 1 : n
 				read!(fileReader,cache)
 				retorno[1,i] = cache[1]
 				retorno[2,i] = cache[2]
 				retorno[3,i] = cache[3]
 				retorno[4,i] = 0.0
-				retorno[5,i] = realmax(typeof(0.0))
+				retorno[5,i] = floatmax(typeof(0.0))
 			end
 			return retorno
 		end
 		function processObjective(n)
-			cache = Array(Float64,3)
+			cache = Vector{Float64}(undef, 3)
 			retorno = zeros(3,n)
-			for i in 1:n
+			for i in 1 : n
 				read!(fileReader,cache)
 				retorno[1,i] = cache[1]
 				retorno[2,i] = cache[2]
@@ -74,23 +74,23 @@ function loadAll(file::AbstractString)
 		end
 
 		n = read(fileReader,Int64)
-		#print("n:$n\n")
+		#print("n : $n\n")
 		pedestriansRegionsMatLab = processPedestrianRegion(n)
 
 		n = read(fileReader,Int64)
-		#print("n:$n\n")
+		#print("n : $n\n")
 		pedestriansMatLab = processPedestrian(n)
 
 		n = read(fileReader,Int64)
-		#print("n:$n\n")
+		#print("n : $n\n")
         obstaclesMatLab = processObstacle(n)
 
         n = read(fileReader,Int64)
-        #print("n:$n\n")
+        #print("n : $n\n")
         waypointsMatLab = processWaypoint(n)
 
         n = read(fileReader,Int64)
-        #print("n:$n\n")
+        #print("n : $n\n")
         objectivesMatLab = processObjective(n)
 
         close(fileReader)

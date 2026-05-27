@@ -15,7 +15,7 @@ function checkWayPoints(position, wayPoints, waysPossibles)
     lengthWays = length(wayPoints)
 
     counter = 0
-    for i in 1:lengthWays
+    for i in 1 : lengthWays
         wayPoint = wayPoints[i]
 
         distanceVec = @minus(position,wayPoint.position)

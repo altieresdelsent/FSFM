@@ -11,10 +11,10 @@ function loadObstaclesCache(region::Region, scene::Scene)
 
     dist = Euclidean()
 
-    for i in 1:lengthObstacle        
-        points[:,i] = closestPoint(region.center,scene.obstacles[i])
-        start[:,i] = scene.obstacles[i].start
-        ender[:,i] = scene.obstacles[i].ender
+    for i in 1 : lengthObstacle        
+        points[ : ,i] = closestPoint(region.center,scene.obstacles[i])
+        start[ : ,i] = scene.obstacles[i].start
+        ender[ : ,i] = scene.obstacles[i].ender
         xs[((i-1)*2) + 1] = scene.obstacles[i].start[1] - region.center[1]
         ys[((i-1)*2) + 1] = scene.obstacles[i].start[2] - region.center[2]
 
@@ -27,8 +27,8 @@ function loadObstaclesCache(region::Region, scene::Scene)
     enderDists = colwise(dist, region.center, ender)
     radiansCache = atan2(xs,ys)
 
-    for i in 1:lengthObstacle
-        point = points[:,i]
+    for i in 1 : lengthObstacle
+        point = points[ : ,i]
         pointFunc = LinearFunc(region.center[1],region.center[2],point[1],point[2])
 
         startFunc = LinearFunc(region.center[1],region.center[2],scene.obstacles[i].start[1],scene.obstacles[i].start[2])

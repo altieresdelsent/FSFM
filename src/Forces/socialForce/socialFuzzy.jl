@@ -1,11 +1,11 @@
 #using Debug
 cd("/home/altieres/Copy/Mestrado/Dissertacao/materialJuliaLang/evacuation/JuliaFuzzy")
 using JuliaFuzzy
-#using JuliaFuzzy.process
-#using JuliaFuzzy.Variables.defuzzify
-using JuliaFuzzy.LinearAlgebra
-using JuliaFuzzy.LinearAlgebra.LinearFunc
-using JuliaFuzzy.LinearAlgebra.solveFast
+#using JuliaFuzzy: process
+#using JuliaFuzzy: Variables.defuzzify
+using JuliaFuzzy: LinearAlgebra
+using JuliaFuzzy: LinearAlgebra.LinearFunc
+using JuliaFuzzy: LinearAlgebra.solveFast
 
 const slopeDistanceFar = 1.0
 const inflectionDistanceFar = 2.5

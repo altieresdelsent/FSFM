@@ -1,5 +1,5 @@
-using JuliaFuzzy.Engine
-immutable Scene
+using JuliaFuzzy: Engine
+struct Scene
     pedestriansRegions::Vector{PedestrianRegion}
     obstacles::Vector{Obstacle}
     wayPoints::Vector{WayPoint}
@@ -13,14 +13,11 @@ immutable Scene
     engineDesiredVelocity::Function
 
     #=tic();
-    for x in 1:60000
+    for x in 1 : 60000
         a = tuple(vec(rand(1,3000)));
     end
     toc();=#
     #regions::Matrix{Region}
-    function Scene()
-        new()
-    end
     function Scene(pedestriansRegions::Vector{PedestrianRegion},obstacles::Vector{Obstacle},wayPoints::Vector{WayPoint},objectives::Vector{Objective})
 
 
@@ -58,10 +55,10 @@ immutable Scene
 end
 
 #isdefined(:getRegionCoordinate) || include("Region/getRegionCoordinate.jl")
-isdefined(:buildFuzzyObstacle) || include("buildFuzzy/buildFuzzyObstacle.jl")
-isdefined(:buildFuzzyGranular) || include("buildFuzzy/buildFuzzyGranular.jl")
-isdefined(:buildFuzzySocial) || include("buildFuzzy/buildFuzzySocial.jl")
-isdefined(:buildFuzzySocialDirection) || include("buildFuzzy/buildFuzzySocialDirection.jl")
-isdefined(:buildFuzzySocialDeacceleration) || include("buildFuzzy/buildFuzzySocialDeacceleration.jl")
-isdefined(:buildFuzzyDesiredAngle) || include("buildFuzzy/buildFuzzyDesiredAngle.jl")
-isdefined(:buildFuzzyDesiredVelocity) || include("buildFuzzy/buildFuzzyDesiredVelocity.jl")
+isdefined(@__MODULE__, :buildFuzzyObstacle) || include("buildFuzzy/buildFuzzyObstacle.jl")
+isdefined(@__MODULE__, :buildFuzzyGranular) || include("buildFuzzy/buildFuzzyGranular.jl")
+isdefined(@__MODULE__, :buildFuzzySocial) || include("buildFuzzy/buildFuzzySocial.jl")
+isdefined(@__MODULE__, :buildFuzzySocialDirection) || include("buildFuzzy/buildFuzzySocialDirection.jl")
+isdefined(@__MODULE__, :buildFuzzySocialDeacceleration) || include("buildFuzzy/buildFuzzySocialDeacceleration.jl")
+isdefined(@__MODULE__, :buildFuzzyDesiredAngle) || include("buildFuzzy/buildFuzzyDesiredAngle.jl")
+isdefined(@__MODULE__, :buildFuzzyDesiredVelocity) || include("buildFuzzy/buildFuzzyDesiredVelocity.jl")

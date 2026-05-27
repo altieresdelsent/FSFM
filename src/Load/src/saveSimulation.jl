@@ -1,12 +1,12 @@
-using ..compressLog
-using Nettle
-using ..Scene
-using ..Crowd
+import ..compressLog
+using SHA
+import ..Scene
+import ..Crowd
 function saveSimulation(file, fileSimulation::IOBuffer, appendDefaultDirectory = true)
     seekstart(fileSimulation)
 	bytesFile = readbytes(fileSimulation)
-    hash = digest("sha512",bytesFile)
-    file = appendDefaultDirectory ? "$baseFolderSimulation/$file.sml":"$file.sml"
+    hash = sha512(bytesFile)
+    file = appendDefaultDirectory ? "$baseFolderSimulation/$file.sml" : "$file.sml"
 	finalFileStream = open(file,"w")
 	write(finalFileStream,hash)
 	write(finalFileStream,bytesFile)
@@ -28,7 +28,7 @@ end
 function saveSimulation(file, scene::Scene,crowd::Crowd, log, appendDefaultDirectory = true)
 
     (x,y,z) = size(log)
-    for j in 1:y
+    for j in 1 : y
         crowd.pedestrians[j].position = Point(Float64(log[1,j,1]),Float64(log[2,j,1]));
         crowd.pedestrians[j].velocity = Point(Float64(log[3,j,1]),Float64(log[4,j,1]));
     end

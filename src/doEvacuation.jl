@@ -1,9 +1,9 @@
 #using Zlib
-using .Load.sceneToBytes
+using .Load: sceneToBytes
 function doEvacuation(scene::Scene,crowd::Crowd,iterations )
     numberPedestrians = length(crowd.pedestrians)
     lengthPedestrian = 4
-    pedestriansLog = map(Float32,zeros(lengthPedestrian,numberPedestrians,100))
+    pedestriansLog = zeros(Float32, lengthPedestrian, numberPedestrians, 100)
     saveLog(crowd,pedestriansLog,1)
     onePercente = iterations / 100
     fileSimulation = IOBuffer()
@@ -18,7 +18,7 @@ function doEvacuation(scene::Scene,crowd::Crowd,iterations )
     counterFinal = 0
     totalLengthFile = 0
     totalLengthNormal = 0
-    for i = 2:iterations
+    for i = 2 : iterations
         counter = move!(scene,crowd,i)
         if (i%500) == 0
             print("$((i/iterations) * 100)% --")
@@ -32,13 +32,13 @@ function doEvacuation(scene::Scene,crowd::Crowd,iterations )
         end
         counterFinal = i
     end
-    print("Total cálculos:")
+    print("Total cálculos : ")
     print(lengthPedCal)
     print("\n")
-    print("Total pedestres:")
+    print("Total pedestres : ")
     print(counterPedCal)
     print("\n")
-    print("Media cálculo por pedestre:")
+    print("Media cálculo por pedestre : ")
     print(lengthPedCal /counterPedCal)
     print("\n")
     seekstart(fileSimulation)

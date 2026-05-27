@@ -1,11 +1,11 @@
 
-using ..@minus
-using ..@length
-using ..@divideFloat
-using ..@dot
-using ..@multiplyFloat
-using ..@plus
-using ..Point
+import ..@minus
+import ..@length
+import ..@divideFloat
+import ..@dot
+import ..@multiplyFloat
+import ..@plus
+import ..Point
 
 const gamma = 0.35
 const n = 2.0
@@ -38,8 +38,8 @@ function socialForce(pedestrian,other, fDirec, fDeacce)
     #interactionVector = getInteractionVector(relativeVelocity,attractionDirection)
     percentilAngle = fDirec(lengthRelativeVelocity)
 
-    angleDirection = atan2(attractionDirection.y,attractionDirection.x)
-    angleRelativeVelocity = atan2(relativeVelocity.y,relativeVelocity.x)
+    angleDirection = atan(attractionDirection.y,attractionDirection.x)
+    angleRelativeVelocity = atan(relativeVelocity.y,relativeVelocity.x)
 
     differenceAngle = angleRelativeVelocity - angleDirection
 
@@ -180,7 +180,7 @@ function socialForce(pedestrian,other, fDirec, fDeacce)
 
 end
 function atan2Radians(y,x)
-    atan2(y,x) / (2*pi)
+    atan(y,x) / (2*pi)
 end
 function lengthV(vec)
     sqrt(dot(vec,vec))

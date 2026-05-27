@@ -1,6 +1,6 @@
 
 import .Trajectory.verifyTrajectory!
-using JuliaFuzzy.Engine
+using JuliaFuzzy: Engine
 
 
 function move!(scene,crowd,counter)
@@ -14,7 +14,7 @@ function move!(scene,crowd,counter)
     #checkRegionPedestrians(scene)
     #updateAllPositions(scene)
     i = 0
-    waysPossibles = Array(Bool,length(scene.wayPoints))
+    waysPossibles = Array{Bool}(undef, length(scene.wayPoints))
     for pedestrian in crowd.pedestrians
 
         if !pedestrian.active

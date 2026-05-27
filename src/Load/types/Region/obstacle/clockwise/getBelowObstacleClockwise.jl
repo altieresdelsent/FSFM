@@ -13,7 +13,7 @@ function getBelowObstacleClockwise(obstaclesClockwise::Vector{ObstacleCache},reg
     end
     lengthObstacleCache = length(obstaclesCache)
     if index <= lengthObstacleCache
-        for i in index:lengthObstacleCache
+        for i in index : lengthObstacleCache
             obstacleCache = obstaclesCache[i]
             #check obstacles inside de circle..
             if obstacleCache.distance >= finalDistance

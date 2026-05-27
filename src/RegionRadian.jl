@@ -1,5 +1,4 @@
-#using Debug
-immutable RegionRadian
+struct RegionRadian
     start::Float64
     ender::Float64
     inversed::Bool

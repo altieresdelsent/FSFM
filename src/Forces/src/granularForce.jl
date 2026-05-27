@@ -1,11 +1,11 @@
-using JuliaFuzzy.Engine
-using ..@minus
-using ..@length
-using ..@divideFloat
-using ..@dot
-using ..@multiplyFloat
-using ..@plus
-using ..Point
+using JuliaFuzzy: Engine
+import ..@minus
+import ..@length
+import ..@divideFloat
+import ..@dot
+import ..@multiplyFloat
+import ..@plus
+import ..Point
 
 function granularForce(position,anotherPosition,velocity,anotherVelocity, totalRadius = 0.4)
 #granularForce Summary of this function goes here
@@ -22,6 +22,9 @@ function granularForce(position,anotherPosition,velocity,anotherVelocity, totalR
     #print(distance)
     #print("\n")
     realDistance = totalRadius - distance
+    if distance <= 1e-10
+        return zeroVector
+    end
     if realDistance >= 0.0
         direction = @divideFloat(relativePosition,distance)
         tangentialDirection = Point(-direction.y,direction.x)

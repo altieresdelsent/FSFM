@@ -1,4 +1,4 @@
-type Region <: baseRegion
+mutable struct Region <: baseRegion
     xStart::Float64
     yStart::Float64
     xEnd::Float64
@@ -15,13 +15,13 @@ type Region <: baseRegion
     function Region(xStart,yStart,xEnd,yEnd)
         here = new(xStart,yStart,xEnd,yEnd)
         here.center = [here.xStart + ((here.xEnd - here.xStart) / 2), here.yStart + ((here.yEnd - here.yStart) / 2)]
-        here.pedestrians = Array(Pedestrian,0)
-        here.pedestriansNear = Array(Pedestrian,0)
-        here.obstacles = Array(ObstacleCache,0)
-        here.wayPoints = Array(WayPoint,0)
-        here.objectives = Array(Objective,0)
-        here.pedestriansPosition = Array(Float64,0,0)
-        here.distancesPedestrians = Array(Float64,0,0)
+        here.pedestrians = Vector{Pedestrian}()
+        here.pedestriansNear = Vector{Pedestrian}()
+        here.obstacles = Vector{ObstacleCache}()
+        here.wayPoints = Vector{WayPoint}()
+        here.objectives = Vector{Objective}()
+        here.pedestriansPosition = Matrix{Float64}(undef, 0, 0)
+        here.distancesPedestrians = Matrix{Float64}(undef, 0, 0)
         return here
     end
 end

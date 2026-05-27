@@ -78,22 +78,22 @@ function movePedestrian!(pedestrian,crowd,scene, returnDetails = false)
         end
 
         if lengthObstacle < 0.2
-            #print("pedestrian.position:$(pedestrian.position)")
-            #print("point:$(point)")
-            #print("lengthObstacle:$(lengthObstacle)")
+            #print("pedestrian.position : $(pedestrian.position)")
+            #print("point : $(point)")
+            #print("lengthObstacle : $(lengthObstacle)")
             #print("\n")
-            #print("pedestrian.obstacleGranular:$(pedestrian.obstacleGranular)")
+            #print("pedestrian.obstacleGranular : $(pedestrian.obstacleGranular)")
             #print("\n")
-            #print("colissionMovementVelocity:$colissionMovementVelocity")
+            #print("colissionMovementVelocity : $colissionMovementVelocity")
             #print("\n")
         end
         pedestrian.newPosition = @plus(pedestrian.position,@multiplyFloat(colissionMovementVelocity,timeStep))
     else
         pedestrian.newPosition = @plus(pedestrian.position,@multiplyFloat(pedestrian.newVelocity,timeStep))
     end
-    #print("\naccelerration:$(acceleration),$(acceleration)\n")
-    #print("\nvelocity:$(pedestrian.velocity),$(pedestrian.newVelocity)\n")
-    #print("\nposition:$(pedestrian.position),$(pedestrian.newPosition)\n")
+    #print("\naccelerration : $(acceleration),$(acceleration)\n")
+    #print("\nvelocity : $(pedestrian.velocity),$(pedestrian.newVelocity)\n")
+    #print("\nposition : $(pedestrian.position),$(pedestrian.newPosition)\n")
     if @isPointNan(pedestrian.newPosition)
         error("pedestrian.newPosition Nan")
     end

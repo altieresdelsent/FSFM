@@ -1,7 +1,7 @@
-using JuliaFuzzy.Engine
-using ..Load.zeroVector
-using ..@plus
-using ..Point
+using JuliaFuzzy: Engine
+import ..Load.zeroVector
+import ..@plus
+import ..Point
 
 function aggregatedSocialForce!(pedestrian,crowd, scene)
     #print("\n aggregatedSocialForce")
